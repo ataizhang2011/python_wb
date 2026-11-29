@@ -18,7 +18,7 @@ CORS(
     origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://reactwb.vercel.app",
+        "https://react-wb-azure.vercel.app",
     ],
 )
 # 2. 生产环境（HTTPS）允许跨站携带 Session Cookie
