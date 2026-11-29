@@ -246,3 +246,25 @@ def get_usuarios():
             for u in usuarios
         ]
     }), 200
+
+# [GET] Comprueba el estado de inicio de sesión del usuario actual (se utiliza para mantener el estado de inicio de sesión tras actualizar la página en React)
+@api_bp.route("/me", methods=["GET"])
+def api_me():
+    if "alias" not in session:
+        return jsonify({"status": "unauthenticated"}), 401
+
+    return jsonify({
+        "status": "success",
+        "data": {
+            "id_usuario": session.get("id"),
+            "alias": session.get("alias"),
+            "img_ruta": session.get("img_ruta"),
+        }
+    }), 200
+
+
+# [POST] logout
+@api_bp.route("/logout", methods=["POST"])
+def api_logout():
+    session.clear()
+    return jsonify({"status": "success", "message": "Sesión cerrada"}), 200

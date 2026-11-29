@@ -7,10 +7,25 @@ from routes.auth import auth_bp
 from routes.tareas import tareas_bp
 from routes.usuario import usuario_bp
 from routes.api import api_bp
+from flask_cors import CORS
 
 load_dotenv()
 
 app = Flask(__name__)
+CORS(
+    app,
+    supports_credentials=True,
+    origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://reactwb.vercel.app",
+    ],
+)
+# 2. 生产环境（HTTPS）允许跨站携带 Session Cookie
+if os.getenv("RENDER"):
+    app.config["SESSION_COOKIE_SAMESITE"] = "None"
+    app.config["SESSION_COOKIE_SECURE"] = True
+
 app.secret_key = os.getenv("SECRET_KEY", "working_better_secret_key_change_me")
 
 # Construye la URI de conexión a MySQL (utilizando `quote_plus` para evitar errores causados ​​por caracteres especiales en la contraseña)
